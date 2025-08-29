@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "SOAR-Tenant-Alert-PoC",
+  "version": "0.1",
+  "description": "PoC: alert when entities in other investigation tabs look like they belong to a different tenant than the SOAR incident.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://your-soar-domain/*",
+    "https://*.microsoft.com/*",
+    "https://*.darktrace.com/*",
+    "https://*.azure.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {},
+  "content_scripts": [
+    {
+      "matches": [
+        "https://your-soar-domain/*",
+        "https://*.microsoft.com/*",
+        "https://*.azure.com/*",
+        "https://*.darktrace.com/*"
+      ],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
